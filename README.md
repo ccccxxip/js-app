@@ -1,11 +1,11 @@
-# Приложение для управления заметками (Vue.js + Bootstrap + Express)
+# Приложение для управления заметками (Vue.js + Bootstrap + Laravel)
 
 Учебный проект — веб-приложение для создания и управления пользовательскими заметками с сохранением данных на сервере
 
 ## Стек технологий
 
 - **Клиентская часть:** Vue.js 3, Vite, Bootstrap 5
-- **Серверная часть:** Node.js, Express, REST API, хранение данных в JSON (`server/data/notes.json`)
+- **Серверная часть:** PHP 8, Laravel, REST API, база данных SQLite
 
 ## Реализованный функционал
 
@@ -15,7 +15,7 @@
 - Удаление заметки
 - Отметка заметки как выполненной и закрепление важных заметок наверху списка
 - Поиск по заголовку и тексту, фильтрация и сортировка заметок
-- Получение и сохранение всех изменений на сервере через REST API (`GET`, `POST`, `PUT`, `DELETE` `/api/notes`)
+- Получение и сохранение всех изменений на сервере через Laravel REST API (`GET`, `POST`, `PUT`, `DELETE` `/api/notes`)
 
 ## Использованные элементы управления
 
@@ -53,22 +53,21 @@
 
 ## Установка и запуск
 
-Установка зависимостей:
+1. Установка зависимостей:
 
 ```bash
-npm run install:all
+cd server && composer install && cp .env.example .env && php artisan key:generate && touch database/database.sqlite && php artisan migrate --seed
+cd ../client && npm install
 ```
 
-Сборка фронтенда и запуск сервера (приложение откроется на `http://localhost:3000`):
+2. Запуск (в двух терминалах):
 
+Терминал 1 — сервер Laravel (`http://127.0.0.1:8000`):
 ```bash
-npm run build
-npm run server
+cd server && php artisan serve
 ```
 
-Запуск в режиме разработки (сервер на `http://localhost:3000`, Vite на `http://localhost:5173`):
-
+Терминал 2 — клиент Vue (`http://localhost:5173`):
 ```bash
-npm run server
-npm run client
+cd client && npm run dev
 ```

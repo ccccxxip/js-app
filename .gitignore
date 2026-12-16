@@ -1,5 +1,8 @@
 node_modules/
 client/node_modules/
 client/dist/
-server/node_modules/
+server/vendor/
+server/.env
+server/database/*.sqlite
+server/storage/*.key
 .DS_Store

@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
-    "server": "npm --prefix server start",
+    "server": "php -S 127.0.0.1:8000 -t server/public server/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+    "artisan": "php server/artisan",
     "client": "npm --prefix client run dev",
     "build": "npm --prefix client run build"
   }
