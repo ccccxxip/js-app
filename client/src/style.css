@@ -1,0 +1,8 @@
+.note-card-done {
+  opacity: 0.78;
+  background-color: #f8f9fa;
+}
+
+.note-text {
+  white-space: pre-line;
+}
